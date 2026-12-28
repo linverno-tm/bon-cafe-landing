@@ -41,6 +41,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
 img,svg{display:block;max-width:100%;}
 ::selection{background:var(--caramel);color:var(--ivory);}
 :focus-visible{outline:2px solid var(--caramel);outline-offset:3px;}
+#main:focus{outline:none;}
+.skip-link{position:fixed;top:.75rem;left:.75rem;z-index:10001;padding:.7rem 1.1rem;border-radius:.5rem;background:var(--paper);color:var(--espresso);font-weight:600;transform:translateY(-200%);}
+.skip-link:focus{transform:none;}
 
 .eyebrow{
   font-size:.75rem;text-transform:uppercase;letter-spacing:.22em;
@@ -1113,6 +1116,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main" data-i18n="skip_link"></a>
 
 
 <div id="grain" aria-hidden="true"></div>
@@ -1142,6 +1146,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   </div>
 </nav>
 
+<main id="main" tabindex="-1">
 <header id="hero">
   <img class="hero-photo" src="images/counter.jpg" alt="" aria-hidden="true">
   <div class="hero-tint" aria-hidden="true"></div>
@@ -1334,6 +1339,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
   </div>
 </section>
 
+</main>
+
 <footer>
   <div class="wrap">
     <div class="foot-grid">
@@ -1363,7 +1370,7 @@ const coarse = window.matchMedia('(hover: none), (pointer: coarse)').matches;
 /* ================= i18n ================= */
 const I18N = {
 en:{
-  nav_about:'About',nav_menu:'Menu',nav_moments:'Moments',nav_locations:'Locations',nav_cta:'Menu',
+  skip_link:'Skip to content',nav_about:'About',nav_menu:'Menu',nav_moments:'Moments',nav_locations:'Locations',nav_cta:'Menu',
   hero_eyebrow:'34 locations across Uzbekistan',
   hero_desc:'Coffee. Pastry. Breakfast. Moments worth remembering.',
   hero_cta1:'Discover BON!',hero_cta2:'Explore Menu',scroll_cue:'Scroll to discover',
@@ -1398,7 +1405,7 @@ en:{
   loc_approx:'(approximate pin)',
 },
 ru:{
-  nav_about:'О нас',nav_menu:'Меню',nav_moments:'Моменты',nav_locations:'Филиалы',nav_cta:'Меню',
+  skip_link:'Перейти к содержанию',nav_about:'О нас',nav_menu:'Меню',nav_moments:'Моменты',nav_locations:'Филиалы',nav_cta:'Меню',
   hero_eyebrow:'34 филиала по Узбекистану',
   hero_desc:'Кофе. Выпечка. Завтраки. Моменты, которые запоминаются.',
   hero_cta1:'Открыть BON!',hero_cta2:'Смотреть меню',scroll_cue:'Пролистайте вниз',
@@ -1433,7 +1440,7 @@ ru:{
   loc_approx:'(приблизительная метка)',
 },
 uz:{
-  nav_about:'Biz haqimizda',nav_menu:'Menyu',nav_moments:'Lahzalar',nav_locations:'Filiallar',nav_cta:'Menyu',
+  skip_link:"Asosiy qismga o'tish",nav_about:'Biz haqimizda',nav_menu:'Menyu',nav_moments:'Lahzalar',nav_locations:'Filiallar',nav_cta:'Menyu',
   hero_eyebrow:"O'zbekiston bo'ylab 34 ta filial",
   hero_desc:"Qahva. Pishiriqlar. Nonushta. Esda qoladigan lahzalar.",
   hero_cta1:"BON!ni kashf eting",hero_cta2:'Menyuni ko’rish',scroll_cue:"Pastga o'ting",
